@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Georgia&family=Courier+Prime&family=Helvetica+Neue:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Georgia", serif;
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+@layer base {
+  body {
+    background-color: #E2E2D5;
+  }
+
+  @media print {
+    body {
+      background-color: white !important;
+    }
+    
+    /* Hide everything except the prescription on print */
+    nav, footer, header, section, .print\:hidden {
+      display: none !important;
+    }
+
+    main {
+      margin: 0 !important;
+      padding: 0 !important;
+      max-width: 100% !important;
+    }
+
+    .print\:m-0 {
+      margin: 0 !important;
+    }
+
+    /* Force background colors on print */
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+}
+
+/* Theme Specific Styles */
+.urgency-gradient {
+  background: linear-gradient(90deg, #FFC107, #F44336);
+}
+
+.dotted-line {
+  border-bottom: 1px dotted #AAA;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #E2E2D5;
+}
+::-webkit-scrollbar-thumb {
+  background: #B1B1A5;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #919185;
+}
